@@ -1,0 +1,2 @@
+Este es un archivo de prueba para hacer commit.
+Fecha: 2025-09-30
