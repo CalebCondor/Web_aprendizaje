@@ -1,8 +1,10 @@
-"use client"
+"use client";
 
-import { motion } from "framer-motion"
-import { Star, Quote } from "lucide-react"
-import { Card, CardContent } from "@/components/ui/card"
+import { motion } from "framer-motion";
+import { Star, Quote } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+
+import Image from "next/image";
 
 const testimonials = [
   {
@@ -29,11 +31,14 @@ const testimonials = [
     rating: 5,
     avatar: "/business-woman-avatar.png",
   },
-]
+];
 
 export function TestimonialsSection() {
   return (
-    <section id="testimonios" className="py-20 px-4 sm:px-6 lg:px-8 bg-accent/20">
+    <section
+      id="testimonios"
+      className="py-20 px-4 sm:px-6 lg:px-8 bg-accent/20"
+    >
       <div className="container mx-auto max-w-6xl">
         {/* Section Header */}
         <motion.div
@@ -47,7 +52,8 @@ export function TestimonialsSection() {
             Lo que dicen nuestros <span className="text-primary">clientes</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-pretty leading-relaxed">
-            Miles de desarrolladores y empresas confían en nosotros para impulsar sus proyectos hacia el éxito.
+            Miles de desarrolladores y empresas confían en nosotros para
+            impulsar sus proyectos hacia el éxito.
           </p>
         </motion.div>
 
@@ -73,25 +79,34 @@ export function TestimonialsSection() {
                   {/* Rating */}
                   <div className="flex items-center gap-1 mb-4">
                     {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="h-4 w-4 fill-primary text-primary" />
+                      <Star
+                        key={i}
+                        className="h-4 w-4 fill-primary text-primary"
+                      />
                     ))}
                   </div>
 
                   {/* Content */}
-                  <p className="text-muted-foreground leading-relaxed mb-6 italic">"{testimonial.content}"</p>
+                  <p className="text-muted-foreground leading-relaxed mb-6 italic">
+                    &quot;{testimonial.content}&quot;
+                  </p>
 
                   {/* Author */}
                   <div className="flex items-center gap-4">
-                    <img
+                    <Image
                       src={testimonial.avatar || "/placeholder.svg"}
                       alt={testimonial.name}
-                      className="w-12 h-12 rounded-full object-cover"
+                      width={48}
+                      height={48}
+                      className="rounded-full object-cover"
                     />
                     <div>
                       <h4 className="font-semibold text-foreground group-hover:text-primary transition-colors duration-300">
                         {testimonial.name}
                       </h4>
-                      <p className="text-sm text-muted-foreground">{testimonial.role}</p>
+                      <p className="text-sm text-muted-foreground">
+                        {testimonial.role}
+                      </p>
                     </div>
                   </div>
                 </CardContent>
@@ -101,5 +116,5 @@ export function TestimonialsSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }
